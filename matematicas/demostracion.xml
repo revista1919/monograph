@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article>
+    <title>Fundamentos del Cálculo: Demostraciones Rigurosas</title>
+    <date>2024-03-15</date>
+    <author>Javier Vergara</author>
+    <readTime>25</readTime>
+    <type>Monografía</type>
+    <category>Matemáticas</category>
+    <tags>
+        <tag>cálculo</tag>
+        <tag>límites</tag>
+        <tag>derivadas</tag>
+        <tag>integrales</tag>
+        <tag>teorema fundamental</tag>
+        <tag>epsilon-delta</tag>
+    </tags>
+    <summary>Una exploración rigurosa y didáctica de los fundamentos del cálculo diferencial e integral: definición ε-δ de límite, demostraciones paso a paso, derivadas, integral de Riemann y demostración completa del Teorema Fundamental del Cálculo con interpretaciones geométricas.</summary>
+    <fileName>hola.html</fileName>
+    <coverImage>https://images.unsplash.com/photo-1521295121783-8a321d551ad2</coverImage>
+    <difficulty>intermedio</difficulty>
+    <prerequisites>
+        <prerequisite>Álgebra básica</prerequisite>
+        <prerequisite>Geometría analítica</prerequisite>
+    </prerequisites>
+    <sections>
+        <section>Definición rigurosa de límite (ε-δ)</section>
+        <section>Derivada: definición rigurosa</section>
+        <section>Integral de Riemann</section>
+        <section>Teorema Fundamental del Cálculo</section>
+    </sections>
+</article>

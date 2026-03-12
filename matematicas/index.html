@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Monograph</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <div id="header" class="category-header" style="display: none;">
+        <img id="headerImage" src="" alt="">
+        <div class="header-content">
+            <a href="../" class="back-link">← Volver al Archivo</a>
+            <h1 id="categoryName"></h1>
+            <p id="categoryDescription"></p>
+        </div>
+    </div>
+
+    <div class="search-container" id="searchContainer" style="display: none;">
+        <input type="text" class="search-input" id="searchBox" placeholder="Buscar en esta sección...">
+    </div>
+
+    <section class="article-list" id="articleList"></section>
+    <div id="noArticles" style="display: none; text-align: center; padding: 60px; font-family: 'Inter', sans-serif; color: #666;">No hay artículos en esta sección</div>
+
+    <footer>
+        <p id="footerText">© 2026 The Monograph</p>
+    </footer>
+
+    <script>
+        (async function() {
+            try {
+                // Obtener nombre de la carpeta actual
+                const pathParts = window.location.pathname.split('/').filter(p => p);
+                const folderName = pathParts[pathParts.length - 2] || pathParts[0];
+                
+                // Cargar configuración
+                const config = await (await fetch('../config.json')).json();
+                const folder = config.folders.find(f => f.id === folderName);
+                
+                if (!folder) throw new Error('Carpeta no encontrada');
+                
+                // Actualizar header
+                document.getElementById('categoryName').textContent = folder.name;
+                document.getElementById('categoryDescription').textContent = folder.description;
+                document.getElementById('headerImage').src = folder.headerImage;
+                document.getElementById('footerText').textContent = `© 2026 The Monograph · ${folder.name}`;
+                document.title = `${folder.name} · The Monograph`;
+                
+                // Mostrar header
+                document.getElementById('header').style.display = 'block';
+                
+                // Cargar artículos
+                const articles = await (await fetch('articles.json')).json();
+                
+                if (!articles.length) {
+                    document.getElementById('noArticles').style.display = 'block';
+                    return;
+                }
+                
+                // Mostrar buscador y lista
+                document.getElementById('searchContainer').style.display = 'block';
+                
+                // Función para renderizar artículos
+                const renderArticles = (filtered) => {
+                    document.getElementById('articleList').innerHTML = filtered.map(a => {
+                        const date = new Date(a.date);
+                        return `
+                            <div class="article-item">
+                                <span class="article-meta">${a.type} / ${a.readTime} min · ${date.toLocaleDateString('es-ES', { month:'long', year:'numeric' })}</span>
+                                <h2><a href="${a.fileName}">${a.title}</a></h2>
+                                <p>${a.summary}</p>
+                                <a href="${a.fileName}" class="read-more">Leer artículo →</a>
+                            </div>
+                        `;
+                    }).join('');
+                };
+                
+                // Renderizar todos
+                renderArticles(articles);
+                
+                // Buscador
+                document.getElementById('searchBox').addEventListener('input', function(e) {
+                    const term = e.target.value.toLowerCase();
+                    const filtered = articles.filter(a => 
+                        a.title.toLowerCase().includes(term) || 
+                        a.summary.toLowerCase().includes(term)
+                    );
+                    renderArticles(filtered);
+                });
+                
+            } catch (error) {
+                console.error(error);
+                document.body.innerHTML += `<div style="color:#c00; padding:40px; text-align:center;">Error: ${error.message}</div>`;
+            }
+        })();
+    </script>
+</body>
+</html>

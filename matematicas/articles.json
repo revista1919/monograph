@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Fundamentos del Cálculo: Demostraciones Rigurosas",
+    "date": "2024-03-15",
+    "author": "Javier Vergara",
+    "readTime": 25,
+    "type": "Monografía",
+    "summary": "Una exploración rigurosa y didáctica de los fundamentos del cálculo diferencial e integral: definición ε-δ de límite, demostraciones paso a paso, derivadas, integral de Riemann y demostración completa del Teorema Fundamental del Cálculo con interpretaciones geométricas.",
+    "fileName": "hola.html",
+    "category": "Matemáticas",
+    "difficulty": "intermedio",
+    "coverImage": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2"
+  }
+]

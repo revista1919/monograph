@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Monograph</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="masthead">
+        <h1 id="siteTitle">The Monograph</h1>
+        <p id="siteSubtitle">Un sitio para aprender de variados temas</p>
+    </header>
+
+    <main>
+        <section id="categoryGrid" class="category-grid"></section>
+        <section id="recentPosts" class="recent-posts"></section>
+    </main>
+
+    <footer>
+        <p>© 2026 The Monograph · Conocimiento sin fronteras</p>
+    </footer>
+
+    <script>
+        (async function() {
+            try {
+                // Cargar configuración
+                const config = await (await fetch('config.json')).json();
+                
+                // Actualizar título
+                document.getElementById('siteTitle').textContent = config.site.title;
+                document.getElementById('siteSubtitle').textContent = config.site.subtitle;
+                
+                // Renderizar grid de carpetas
+                const grid = document.getElementById('categoryGrid');
+                grid.innerHTML = config.folders.map(f => `
+                    <a href="/${f.id}/" class="folder-card">
+                        <img src="${f.image}" class="folder-image" alt="${f.name}" loading="lazy">
+                        <h2>${f.name}</h2>
+                        <p>${f.description}</p>
+                    </a>
+                `).join('');
+                
+                // Cargar y mostrar artículos recientes de todas las carpetas
+                const allArticles = [];
+                
+                for (const folder of config.folders) {
+                    try {
+                        const res = await fetch(`/${folder.id}/articles.json`);
+                        if (res.ok) {
+                            const articles = await res.json();
+                            allArticles.push(...articles.map(a => ({...a, folder: folder.id})));
+                        }
+                    } catch (e) {
+                        console.log(`No articles in ${folder.id}`);
+                    }
+                }
+                
+                // Ordenar por fecha y mostrar últimos 5
+                const recent = allArticles.sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,5);
+                
+                if (recent.length) {
+                    document.getElementById('recentPosts').innerHTML = `
+                        <h3>Últimas Publicaciones</h3>
+                        ${recent.map(a => `
+                            <article>
+                                <a href="/${a.folder}/${a.fileName}">${a.title}</a>
+                                <span>${new Date(a.date).toLocaleDateString('es-ES', { month:'long', year:'numeric' })}</span>
+                            </article>
+                        `).join('')}
+                    `;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.body.innerHTML += `<div style="color:#c00; padding:20px;">Error: ${error.message}</div>`;
+            }
+        })();
+    </script>
+</body>
+</html>

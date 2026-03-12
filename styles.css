@@ -1,0 +1,446 @@
+/* styles.css - The Monograph: Donde la Elegancia Encuentra el Conocimiento */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@300;400;600&display=swap');
+
+:root {
+    --bg-paper: #fdfdfd;
+    --nyt-black: #121212;
+    --nyt-grey: #666;
+    --soft-grey: #f4f4f4;
+    --border-color: #e0e0e0;
+    --accent: #1a1a1a;
+}
+
+/* --- Estilos Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-paper);
+    color: var(--nyt-black);
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 800px; /* Para artículos y contenido de lectura */
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* --- Masthead (Cabecera Principal) --- */
+.masthead {
+    text-align: center;
+    padding: 60px 20px 40px 20px;
+    border-bottom: 1px double var(--nyt-black);
+    margin-bottom: 60px;
+}
+
+.masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 10vw, 72px);
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+}
+
+.masthead p {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 15px;
+    color: var(--nyt-grey);
+}
+
+/* --- Grid de Categorías (Home) --- */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 50px;
+    padding: 0 40px;
+    max-width: 1400px;
+    margin: 0 auto 80px auto;
+}
+
+.folder-card {
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.folder-card:hover {
+    transform: translateY(-8px);
+}
+
+.folder-image {
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    filter: grayscale(30%);
+    transition: filter 0.4s ease;
+}
+
+.folder-card:hover .folder-image {
+    filter: grayscale(0%);
+}
+
+.folder-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 20px 0 5px 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+    display: inline-block;
+}
+
+.folder-card:hover h2 {
+    border-bottom: 1px solid var(--nyt-black);
+}
+
+.folder-card p {
+    font-size: 16px;
+    color: var(--nyt-grey);
+    line-height: 1.5;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Lista de Artículos Recientes (Home) --- */
+.recent-posts {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 40px;
+}
+
+.recent-posts h3 {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    color: var(--nyt-grey);
+}
+
+.recent-posts article {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.recent-posts article a {
+    text-decoration: none;
+    color: var(--nyt-black);
+    font-size: 22px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    font-family: 'Source Serif 4', serif;
+}
+
+.recent-posts article a:hover {
+    color: #555;
+}
+
+.recent-posts article span {
+    color: #999;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- Cabecera de Categoría (Dentro de cada Carpeta) --- */
+.category-header {
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    margin-bottom: 60px;
+    background-color: #333; /* Fallback */
+}
+
+.category-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    filter: brightness(0.65);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 40px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.category-header .back-link {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.category-header .back-link:hover {
+    color: white;
+}
+
+.category-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 8vw, 70px);
+    font-weight: 700;
+    margin: 10px 0 20px 0;
+    line-height: 1.1;
+}
+
+.category-header p {
+    max-width: 600px;
+    font-size: 20px;
+    font-family: 'Source Serif 4', serif;
+    opacity: 0.9;
+}
+
+/* --- Buscador Minimalista --- */
+.search-container {
+    max-width: 600px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 18px 0;
+    border: none;
+    border-bottom: 2px solid var(--nyt-black);
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.search-input:focus {
+    border-bottom-color: #888;
+}
+
+/* --- Lista de Artículos (Dentro de Categoría) --- */
+.article-list {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.article-list .article-item {
+    margin-bottom: 70px;
+}
+
+.article-list .article-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #888;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.article-list h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin: 10px 0 15px 0;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.article-list h2 a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+.article-list h2 a:hover {
+    color: #555;
+}
+
+.article-list p {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.article-list .read-more {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    color: var(--nyt-black);
+    border-bottom: 1px solid var(--nyt-black);
+    padding-bottom: 2px;
+}
+
+.article-list .read-more:hover {
+    color: #555;
+    border-bottom-color: #555;
+}
+
+/* --- Estilos para Artículos (Contenido Matemático) --- */
+
+/* Capitular (Drop Cap) para el primer párrafo de un artículo */
+.article-content p.intro:first-letter {
+    float: left;
+    font-size: 85px;
+    line-height: 0.7;
+    padding-top: 10px;
+    padding-right: 15px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--nyt-black);
+}
+
+/* Bloques de Teoremas, Definiciones, etc. */
+.definition, .theorem, .proof {
+    margin: 50px 0;
+    padding: 30px;
+    position: relative;
+    border: 1px solid var(--border-color);
+    background: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.definition::before, .theorem::before, .proof::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 4px;
+    background: var(--nyt-black);
+}
+
+.theorem { background: #fafafa; }
+.proof { border-style: dashed; }
+
+/* Etiquetas para los bloques */
+.label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    color: var(--nyt-grey);
+}
+
+/* Estilo para ecuaciones */
+.math {
+    font-family: "Source Serif 4", serif;
+    font-style: italic;
+    font-size: 22px;
+    text-align: center;
+    margin: 35px 0;
+    color: #000;
+}
+
+/* Símbolo QED para demostraciones */
+.proof::after {
+    content: "■";
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    font-size: 16px;
+    color: #aaa;
+}
+
+/* --- Tablas: Estilo "Data-Journalism" --- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 45px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--nyt-black);
+    border-top: 2px solid var(--nyt-black);
+    border-bottom: 1px solid var(--nyt-black);
+}
+
+.data-table th {
+    background: transparent;
+    color: var(--nyt-black);
+    padding: 12px 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--nyt-black);
+}
+
+.data-table td {
+    padding: 14px 10px;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table td.number, .data-table th.number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.data-table tr:hover {
+    background: rgba(0,0,0,0.02);
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- Highlight: Conceptos Clave --- */
+.key-concept {
+    background: linear-gradient(120deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.02) 100%);
+    padding: 0px 4px;
+    border-radius: 2px;
+    font-weight: 600;
+    color: #000;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1);
+    display: inline-block;
+}
+
+.emphasis {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    border-bottom: 1px solid var(--nyt-grey);
+}
+
+/* --- Footer --- */
+footer {
+    margin-top: 120px;
+    border-top: 1px solid var(--border-color);
+    padding: 30px 40px;
+    color: #888;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    text-align: center;
+}
